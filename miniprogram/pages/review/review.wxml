@@ -1,0 +1,35 @@
+<view class="page">
+  <view class="card" wx:if="{{itemTitle}}">
+    <view class="sec-title">评价商品</view>
+    <view class="item-title">{{itemTitle}}</view>
+  </view>
+
+  <view class="card">
+    <view class="sec-title">服务评分</view>
+    <view class="stars">
+      <text
+        wx:for="{{stars}}"
+        wx:key="*this"
+        class="star {{index + 1 <= rating ? 'on' : ''}}"
+        data-star="{{item}}"
+        bindtap="setRating"
+      >★</text>
+    </view>
+    <view class="rating-text">{{ratingText}}</view>
+  </view>
+
+  <view class="card">
+    <view class="sec-title">评价内容（选填）</view>
+    <textarea
+      class="content-input"
+      placeholder="说说这次交易的感受吧…"
+      maxlength="200"
+      value="{{content}}"
+      bindinput="onInput"
+    />
+  </view>
+
+  <view class="footer">
+    <button class="submit-btn" bindtap="onSubmit" disabled="{{submitting}}">提交评价</button>
+  </view>
+</view>

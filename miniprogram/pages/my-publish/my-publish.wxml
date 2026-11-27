@@ -1,0 +1,31 @@
+<view wx:if="{{loading}}" class="loading">加载中…</view>
+
+<view wx:elif="{{list.length > 0}}" class="page">
+  <view class="item card" wx:for="{{list}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}" hover-class="item-hover">
+    <image wx:if="{{item.cover}}" class="cover" src="{{item.cover}}" mode="aspectFill"></image>
+    <view wx:else class="cover cover-ph">暂无图片</view>
+    <view class="body">
+      <view class="row1">
+        <text class="title">{{item.title}}</text>
+        <text class="st {{item.statusCls}}">{{item.statusText}}</text>
+      </view>
+      <view class="row2">
+        <text class="price">{{item.price == 0 ? '免费送' : '¥' + item.priceText}}</text>
+        <text class="time">{{item.createTimeText}}</text>
+      </view>
+      <view class="actions">
+        <button wx:if="{{item.canOffShelf}}" class="act-btn" data-id="{{item._id}}" data-action="off_shelf" catchtap="onAction">下架</button>
+        <button wx:if="{{item.canOnShelf}}" class="act-btn" data-id="{{item._id}}" data-action="on_shelf" catchtap="onAction">上架</button>
+        <button class="act-btn danger" data-id="{{item._id}}" data-action="delete" catchtap="onAction">删除</button>
+      </view>
+    </view>
+  </view>
+  <view class="end">— 没有更多了 —</view>
+</view>
+
+<view wx:else class="empty">
+  <view class="empty-icon">📝</view>
+  <view class="empty-text">还没有发布过商品</view>
+  <view class="empty-sub">去首页发布你的第一件闲置吧</view>
+  <button class="btn-primary go-btn" bindtap="goIndex">去发布</button>
+</view>

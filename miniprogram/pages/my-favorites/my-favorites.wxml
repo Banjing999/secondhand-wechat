@@ -1,0 +1,15 @@
+<view wx:if="{{loading}}" class="loading">加载中…</view>
+
+<view wx:elif="{{list.length > 0}}" class="page">
+  <view class="grid">
+    <view class="grid-item" wx:for="{{list}}" wx:key="_id">
+      <item-card item="{{item}}"></item-card>
+    </view>
+  </view>
+</view>
+
+<view wx:else class="empty">
+  <view class="empty-icon">⭐</view>
+  <view class="empty-text">还没有收藏</view>
+  <view class="empty-sub">看到喜欢的闲置，点个 ♥ 收藏起来吧</view>
+</view>

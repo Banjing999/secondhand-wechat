@@ -1,0 +1,183 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 180rpx;
+}
+.loading {
+  text-align: center;
+  padding: 220rpx 0;
+  color: #9AA0A6;
+  font-size: 26rpx;
+}
+
+/* ===== 轮播 ===== */
+.banner {
+  width: 100%;
+  height: 660rpx;
+  background: #F2F3F5;
+  border-radius: 0 0 32rpx 32rpx;
+  overflow: hidden;
+}
+.banner-img {
+  width: 100%;
+  height: 660rpx;
+}
+.banner-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #C4C8CE;
+  font-size: 26rpx;
+}
+.banner-wrap {
+  position: relative;
+}
+.fav-btn {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+.fav-icon {
+  color: #FFFFFF;
+  font-size: 42rpx;
+  line-height: 1;
+}
+.fav-btn.faved {
+  background: rgba(255, 255, 255, 0.92);
+}
+.fav-btn.faved .fav-icon {
+  color: #FF6A00;
+}
+
+/* ===== 信息卡 ===== */
+.info-card {
+  background: #FFFFFF;
+  margin: 22rpx 24rpx 0;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 8rpx 24rpx rgba(20, 24, 30, 0.05);
+}
+.info-card:last-of-type {
+  margin-bottom: 22rpx;
+}
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.price {
+  color: #FF5B00;
+  font-size: 48rpx;
+  font-weight: 700;
+  letter-spacing: -0.5rpx;
+}
+.title {
+  margin-top: 14rpx;
+  font-size: 33rpx;
+  font-weight: 600;
+  line-height: 1.42;
+  color: #2B2F36;
+}
+.meta {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: #9AA0A6;
+}
+.dot {
+  margin: 0 8rpx;
+  color: #D5D8DD;
+}
+.loc-row {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 18rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #FFF4EC;
+  color: #FF6A00;
+  font-size: 24rpx;
+}
+
+/* ===== 卖家 ===== */
+.seller {
+  display: flex;
+  align-items: center;
+}
+.avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  margin-right: 22rpx;
+  background: #F2F3F5;
+}
+.avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FF9A3D, #FF6A00);
+  color: #FFFFFF;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+.seller-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2B2F36;
+}
+.seller-credit {
+  display: inline-block;
+  margin-top: 8rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  background: #FFF4EC;
+  color: #FF7A1A;
+  font-size: 22rpx;
+}
+
+/* ===== 描述 ===== */
+.sec-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2B2F36;
+  margin-bottom: 16rpx;
+}
+.desc {
+  font-size: 28rpx;
+  color: #4B5563;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+/* ===== 底部操作栏 ===== */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 -6rpx 24rpx rgba(20, 24, 30, 0.07);
+}
+.bar-btn {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  margin: 0 8rpx;
+  padding: 0;
+  font-size: 27rpx;
+}
+.bar-btn:first-child {
+  margin-left: 0;
+}
+.bar-btn:last-child {
+  margin-right: 0;
+}

@@ -1,0 +1,9 @@
+{
+  "name": "getEarnings",
+  "version": "1.0.0",
+  "description": "聚合卖家已完成订单的收益统计与明细",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

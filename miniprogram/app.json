@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/publish/publish",
+    "pages/detail/detail",
+    "pages/message/message",
+    "pages/mine/mine",
+    "pages/profile/profile",
+    "pages/earnings/earnings",
+    "pages/orders/orders",
+    "pages/agreement/agreement",
+    "pages/my-publish/my-publish",
+    "pages/my-favorites/my-favorites",
+    "pages/setting/setting",
+    "pages/review/review"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FF7A1A",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "邻里闲置",
+    "backgroundColor": "#F5F5F5",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF7A1A",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/publish/publish", "text": "发布" },
+      { "pagePath": "pages/message/message", "text": "消息" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于为你展示附近 3 公里内的闲置商品"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation", "chooseLocation"],
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

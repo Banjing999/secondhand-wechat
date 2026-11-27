@@ -1,0 +1,129 @@
+/* ========== 全局样式 · 邻里闲置 ========== */
+page {
+  background: #F4F5F7;
+  color: #2B2F36;
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  --primary: #FF6A00;
+  --primary-2: #FF9A3D;
+  --primary-soft: #FFF1E6;
+  --text-main: #2B2F36;
+  --text-sub: #6B7280;
+  --text-aux: #9AA0A6;
+  --border: #EFF1F4;
+  --card: #FFFFFF;
+  --radius: 24rpx;
+  --shadow: 0 8rpx 24rpx rgba(20, 24, 30, 0.06);
+  --shadow-float: 0 16rpx 40rpx rgba(255, 106, 0, 0.28);
+}
+
+.container {
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+/* ========== 按钮 ========== */
+.btn-primary {
+  background: linear-gradient(135deg, #FF9A3D 0%, #FF6A00 100%);
+  color: #FFFFFF;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 12rpx 28rpx rgba(255, 106, 0, 0.26);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.btn-primary::after {
+  border: none;
+}
+.btn-primary:active {
+  transform: scale(0.97);
+  opacity: 0.92;
+}
+.btn-primary[disabled] {
+  background: #FFC9A3;
+  box-shadow: none;
+  color: #FFFFFF;
+}
+
+.btn-outline {
+  background: #FFFFFF;
+  color: #FF6A00;
+  border: 1rpx solid #FFD6B8;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.btn-outline::after {
+  border: none;
+}
+.btn-outline:active {
+  background: #FFF4EB;
+  transform: scale(0.97);
+}
+
+/* ========== 空状态 ========== */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 140rpx 48rpx;
+  color: var(--text-aux);
+}
+.empty-icon {
+  width: 168rpx;
+  height: 168rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 76rpx;
+  margin-bottom: 32rpx;
+}
+.empty-text {
+  font-size: 28rpx;
+  color: var(--text-sub);
+  margin-bottom: 36rpx;
+  text-align: center;
+  line-height: 1.5;
+}
+.empty-sub {
+  font-size: 24rpx;
+  color: var(--text-aux);
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+
+/* ========== 通用卡片 ========== */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* 价格 */
+.price {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* 距离标签 */
+.tag-distance {
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 22rpx;
+  padding: 5rpx 14rpx;
+  border-radius: 999rpx;
+}
+
+/* 安全区占位 */
+.safe-bottom {
+  height: env(safe-area-inset-bottom);
+}

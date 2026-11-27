@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="tabs">
+    <view class="tab {{tab === 'agreement' ? 'active' : ''}}" data-tab="agreement" bindtap="switchTab">用户协议</view>
+    <view class="tab {{tab === 'privacy' ? 'active' : ''}}" data-tab="privacy" bindtap="switchTab">隐私政策</view>
+  </view>
+
+  <view class="content">
+    <block wx:for="{{tab === 'agreement' ? agreement : privacy}}" wx:key="h">
+      <view class="section">
+        <view class="sec-h">{{item.h}}</view>
+        <view class="sec-p" wx:for="{{item.p}}" wx:for-item="line" wx:key="*this">{{line}}</view>
+      </view>
+    </block>
+    <view class="foot">最后更新日期：2026-11-27</view>
+  </view>
+</view>

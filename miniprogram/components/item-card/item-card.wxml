@@ -1,0 +1,23 @@
+<view class="item-card" bindtap="onTap" hover-class="item-card-hover" hover-stay-time="80">
+  <view class="cover-wrap">
+    <image wx:if="{{cover}}" class="cover" src="{{cover}}" mode="aspectFill"></image>
+    <view wx:else class="cover cover-placeholder">暂无图片</view>
+    <view wx:if="{{item.condition}}" class="tag-cond">{{item.condition}}</view>
+  </view>
+  <view class="info">
+    <view class="title">{{item.title}}</view>
+    <view class="bottom">
+      <view wx:if="{{item.price != 0}}" class="price-box">
+        <text class="price-symbol">¥</text>
+        <text class="price-num">{{priceText}}</text>
+      </view>
+      <view wx:else class="price-box free-box">
+        <text class="free-text">免费送</text>
+      </view>
+      <view class="tag-distance">
+        <text class="loc-dot"></text>
+        <text>{{distanceText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

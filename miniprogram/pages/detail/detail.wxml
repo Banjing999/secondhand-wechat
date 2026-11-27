@@ -1,0 +1,66 @@
+<view wx:if="{{loading}}" class="loading">加载中…</view>
+
+<view wx:elif="{{item}}" class="page">
+  <!-- 轮播图 -->
+  <view class="banner-wrap">
+  <swiper class="banner" indicator-dots="{{item.images.length > 1}}" circular>
+    <swiper-item wx:for="{{item.images}}" wx:key="*this">
+      <image src="{{item}}" mode="aspectFill" class="banner-img" bindtap="previewImage" data-index="{{index}}"></image>
+    </swiper-item>
+    <swiper-item wx:if="{{!item.images || item.images.length === 0}}">
+      <view class="banner-img banner-placeholder">暂无图片</view>
+    </swiper-item>
+  </swiper>
+    <view class="fav-btn {{favorited ? 'faved' : ''}}" catchtap="onToggleFavorite">
+      <text class="fav-icon">{{favorited ? '♥' : '♡'}}</text>
+    </view>
+  </view>
+
+  <!-- 价格 + 距离 -->
+  <view class="info-card">
+    <view class="price-row">
+      <text class="price">{{item.price == 0 ? '免费送' : '¥' + priceText}}</text>
+      <text class="tag-distance">{{distanceText}}</text>
+    </view>
+    <view class="title">{{item.title}}</view>
+    <view class="meta">
+      <text>{{item.category}}</text>
+      <text class="dot">·</text>
+      <text>{{item.condition}}</text>
+      <text class="dot">·</text>
+      <text>{{createTimeText}}</text>
+    </view>
+    <view wx:if="{{item.fuzzyLocation}}" class="loc-row">📍 {{item.fuzzyLocation}}</view>
+  </view>
+
+  <!-- 卖家信息 -->
+  <view class="info-card seller">
+    <image wx:if="{{item.sellerAvatar}}" class="avatar" src="{{item.sellerAvatar}}"></image>
+    <view wx:else class="avatar avatar-placeholder">{{sellerInitial}}</view>
+    <view class="seller-info">
+      <view class="seller-name">{{item.sellerName || '闲置用户'}}</view>
+      <view class="seller-credit">信用分 {{item.creditScore != null ? item.creditScore : 100}}</view>
+    </view>
+  </view>
+
+  <!-- 描述 -->
+  <view class="info-card" wx:if="{{item.desc}}">
+    <view class="sec-title">商品描述</view>
+    <view class="desc">{{item.desc}}</view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar" wx:if="{{!isMine}}">
+    <button class="bar-btn btn-outline" bindtap="comingSoon">聊一聊</button>
+    <button class="bar-btn btn-outline" bindtap="onCreateOrder">预约自提</button>
+    <button class="bar-btn btn-primary" bindtap="onBuyNow">立即购买</button>
+  </view>
+  <view class="bottom-bar" wx:else>
+    <button class="bar-btn btn-outline" bindtap="goMyPublish">这是你发布的商品，去管理</button>
+  </view>
+</view>
+
+<view wx:else class="empty">
+  <view class="empty-icon">😕</view>
+  <view class="empty-text">商品不存在或已下架</view>
+</view>

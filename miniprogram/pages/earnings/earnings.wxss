@@ -1,0 +1,194 @@
+.page {
+  min-height: 100vh;
+  background: #F4F5F7;
+  padding-bottom: 40rpx;
+}
+
+/* ===== 收益总览卡 ===== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 56rpx 40rpx 70rpx;
+  color: #FFFFFF;
+  background: linear-gradient(150deg, #FF8A2B 0%, #FF6A00 60%, #FF5500 100%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -120rpx;
+  right: -80rpx;
+  width: 320rpx;
+  height: 320rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.10);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: -90rpx;
+  left: -40rpx;
+  width: 220rpx;
+  height: 220rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+}
+.hero-label {
+  position: relative;
+  z-index: 1;
+  font-size: 25rpx;
+  opacity: 0.88;
+}
+.hero-total {
+  position: relative;
+  z-index: 1;
+  margin-top: 14rpx;
+  font-size: 72rpx;
+  font-weight: 800;
+  letter-spacing: -1rpx;
+  line-height: 1.1;
+}
+.hero-stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin-top: 44rpx;
+  padding: 8rpx 0;
+}
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stat-num {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+.stat-label {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  opacity: 0.85;
+}
+.stat-divider {
+  width: 1rpx;
+  height: 56rpx;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ===== 明细区 ===== */
+.section {
+  padding: 30rpx 24rpx 0;
+}
+.section-title {
+  margin-bottom: 20rpx;
+  padding-left: 6rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #4B5563;
+}
+.detail-list {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.detail-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #F3F4F6;
+  transition: background 0.15s ease;
+}
+.detail-card:last-child {
+  border-bottom: none;
+}
+.detail-card:active {
+  background: #FBFBFC;
+}
+.cover {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 16rpx;
+  flex-shrink: 0;
+  background: #F3F4F6;
+}
+.cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9CA3AF;
+  font-size: 24rpx;
+}
+.info {
+  flex: 1;
+  min-width: 0;
+  margin: 0 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.title {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #1F2937;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.meta {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: #9CA3AF;
+}
+.time {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #B0B4BA;
+}
+.amount {
+  flex-shrink: 0;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 60rpx 80rpx;
+}
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 176rpx;
+  height: 176rpx;
+  margin-bottom: 36rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: var(--shadow);
+  font-size: 80rpx;
+}
+.empty-text {
+  margin-bottom: 14rpx;
+  font-size: 31rpx;
+  font-weight: 600;
+  color: #4B5563;
+}
+.empty-sub {
+  margin-bottom: 52rpx;
+  font-size: 24rpx;
+  color: #9AA0A6;
+  text-align: center;
+  line-height: 1.6;
+}
+.go-btn {
+  width: 320rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0;
+  font-size: 28rpx;
+}

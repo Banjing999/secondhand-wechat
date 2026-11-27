@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="header">订单动态</view>
+
+  <block wx:if="{{list.length > 0}}">
+    <view class="msg-list">
+      <view class="msg-item" wx:for="{{list}}" wx:key="_id" data-role="{{item.role}}" bindtap="onTapItem">
+        <image class="avatar" src="{{item.cover}}" wx:if="{{item.cover}}" mode="aspectFill"></image>
+        <view class="avatar avatar-placeholder" wx:else>📦</view>
+        <view class="content">
+          <view class="row">
+            <text class="title">{{item.title}}</text>
+            <text class="status {{item.statusCls}}">{{item.statusText}}</text>
+          </view>
+          <view class="text">{{item.text}}</view>
+          <view class="time">{{item.time}}</view>
+        </view>
+        <view class="arrow">›</view>
+      </view>
+    </view>
+    <view class="tip">点击可查看订单详情</view>
+  </block>
+
+  <view class="empty" wx:elif="{{!loading}}">
+    <view class="empty-icon">🔔</view>
+    <view class="empty-text">暂无订单动态</view>
+    <view class="empty-sub">有新的预约、确认、完成等消息会出现在这里</view>
+    <button class="btn-primary go-btn" bindtap="goIndex">去首页逛逛</button>
+  </view>
+</view>

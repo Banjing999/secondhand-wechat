@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "item-card": "/components/item-card/item-card"
+  },
+  "enablePullDownRefresh": true,
+  "navigationBarTitleText": "邻里闲置",
+  "navigationBarBackgroundColor": "#FF7A1A",
+  "navigationBarTextStyle": "white"
+}

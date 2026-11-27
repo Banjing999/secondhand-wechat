@@ -1,0 +1,9 @@
+{
+  "name": "submitReview",
+  "version": "1.0.0",
+  "description": "买家评价卖家",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

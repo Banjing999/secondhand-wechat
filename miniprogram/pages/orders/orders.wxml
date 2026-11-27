@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="tab-bar">
+    <view class="tab-item {{tab==='buy'?'active':''}}" data-tab="buy" bindtap="switchTab">我买到的</view>
+    <view class="tab-item {{tab==='sell'?'active':''}}" data-tab="sell" bindtap="switchTab">我卖出的</view>
+  </view>
+
+  <block wx:if="{{list.length > 0}}">
+    <view class="order-list">
+      <view class="order-card" wx:for="{{list}}" wx:key="_id">
+        <view class="card-main" data-id="{{item.itemId}}" bindtap="goDetail">
+          <image class="cover" src="{{item.itemCover}}" mode="aspectFill" wx:if="{{item.itemCover}}"></image>
+          <view class="cover cover-placeholder" wx:else>无图</view>
+          <view class="info">
+            <view class="title-row">
+              <text class="title">{{item.itemTitle}}</text>
+            </view>
+            <view class="price">{{item.priceText}}</view>
+            <view class="meta">
+              <text class="status {{item.statusCls}}">{{item.statusText}}</text>
+              <text class="name" wx:if="{{item.name}}">{{item.isBuyer?'卖家':'买家'}}：{{item.name}}</text>
+            </view>
+            <view class="time">{{item.timeText}}</view>
+          </view>
+        </view>
+        <view class="actions" wx:if="{{item.actions.length > 0}}">
+          <block wx:for="{{item.actions}}" wx:for-item="act" wx:key="key">
+            <button class="act-btn {{act.primary?'primary':''}}" data-id="{{item._id}}" data-action="{{act.key}}" catchtap="onAction">{{act.label}}</button>
+          </block>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty" wx:elif="{{!loading}}">
+    <view class="empty-icon">📦</view>
+    <view class="empty-text">还没有{{tab==='buy'?'买到':'卖出'}}的商品</view>
+    <view class="empty-sub">去首页发现身边的闲置好物吧</view>
+    <button class="btn-primary go-btn" bindtap="goIndex">去首页逛逛</button>
+  </view>
+</view>

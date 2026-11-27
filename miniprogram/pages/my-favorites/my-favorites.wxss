@@ -1,0 +1,11 @@
+.page { padding: 16rpx; }
+.loading { text-align: center; padding: 80rpx 0; color: var(--text-aux); }
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.grid-item {
+  width: 48.5%;
+  margin-bottom: 20rpx;
+}

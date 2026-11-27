@@ -1,0 +1,63 @@
+<view class="page">
+  <!-- 图片上传 -->
+  <view class="section">
+    <view class="label">商品图片（最多 {{maxImages}} 张）</view>
+    <view class="image-list">
+      <view wx:for="{{images}}" wx:key="*this" class="img-item">
+        <image src="{{item}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}"></image>
+        <view class="img-del" catchtap="removeImage" data-index="{{index}}">×</view>
+      </view>
+      <view wx:if="{{images.length < maxImages}}" class="img-add" bindtap="chooseImages">
+        <text class="plus">+</text>
+        <text class="add-tip">添加图片</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 标题 -->
+  <view class="section">
+    <view class="label">标题</view>
+    <input class="input" placeholder="一句话描述你的闲置（如：九成新小米台灯）" maxlength="30" value="{{title}}" data-field="title" bindinput="onInput" />
+  </view>
+
+  <!-- 描述 -->
+  <view class="section">
+    <view class="label">描述</view>
+    <textarea class="textarea" placeholder="补充成色、使用情况、交易方式等（选填）" maxlength="500" value="{{desc}}" data-field="desc" bindinput="onInput"></textarea>
+  </view>
+
+  <!-- 价格 -->
+  <view class="section">
+    <view class="label">价格（元，填 0 为免费送）</view>
+    <input class="input" type="digit" placeholder="0.00" value="{{price}}" data-field="price" bindinput="onInput" />
+  </view>
+
+  <!-- 分类 & 成色 -->
+  <view class="section row">
+    <view class="row-item">
+      <view class="label">分类</view>
+      <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="bindCategory">
+        <view class="picker">{{categories[categoryIndex]}} ›</view>
+      </picker>
+    </view>
+    <view class="row-item">
+      <view class="label">成色</view>
+      <picker mode="selector" range="{{conditions}}" value="{{conditionIndex}}" bindchange="bindCondition">
+        <view class="picker">{{conditions[conditionIndex]}} ›</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 位置 -->
+  <view class="section" bindtap="chooseLocation">
+    <view class="label">交易位置</view>
+    <view class="picker loc-picker">📍 {{locationText}}</view>
+  </view>
+
+  <view class="submit-wrap">
+    <button class="btn-primary submit-btn" bindtap="submit" disabled="{{submitting}}">{{submitting ? '发布中…' : '发布'}}</button>
+  </view>
+
+  <!-- 隐藏 canvas，用于图片压缩 -->
+  <canvas canvas-id="compressCanvas" style="position:fixed;left:-9999px;top:-9999px;width:1280px;height:1280px;"></canvas>
+</view>
